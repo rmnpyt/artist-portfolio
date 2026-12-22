@@ -1,0 +1,100 @@
+name: Deploy production
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# Only one production deployment at a time.
+concurrency:
+  group: azam-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    # Manual deploys must explicitly run against main.
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.image.outputs.ref }}
+    steps:
+      - name: Checkout selected commit
+        uses: actions/checkout@v6
+
+      - name: Set image name
+        id: name
+        shell: bash
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Authenticate to GitHub Container Registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image on GitHub-hosted runner
+        id: build
+        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.name.outputs.image }}:sha-${{ github.sha }}
+
+      - name: Pin deployment to image digest
+        id: image
+        run: echo "ref=${{ steps.name.outputs.image }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout deployment scripts
+        uses: actions/checkout@v6
+
+      - name: Configure SSH with pinned host key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload deployment configuration (not application source)
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          APP_DIR: ${{ secrets.VPS_APP_DIR }}
+          PORT: ${{ vars.VPS_SSH_PORT || '22' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          scp -P "$PORT" -o StrictHostKeyChecking=yes \
+            docker-compose.deploy.yml scripts/deploy-vps.sh \
+            "$USER@$HOST:$APP_DIR/"
+
+      - name: Pull immutable image, migrate and replace web only
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          APP_DIR: ${{ secrets.VPS_APP_DIR }}
+          PROJECT: ${{ secrets.VPS_COMPOSE_PROJECT }}
+          PORT: ${{ vars.VPS_SSH_PORT || '22' }}
+          IMAGE: ${{ needs.publish.outputs.image }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Values are passed as positional arguments, never interpolated into a remote script.
+          ssh -p "$PORT" -o StrictHostKeyChecking=yes "$USER@$HOST" \
+            bash "$APP_DIR/deploy-vps.sh" "$IMAGE" "$APP_DIR" "$PROJECT"

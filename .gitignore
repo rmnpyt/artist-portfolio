@@ -25,6 +25,8 @@ media/
 .vscode/
 .idea/
 zip/
+backups/
+backup-azam/
 deploy_chat.json
 deploy_chat.txt
 azamkashefikia.com-bluehost-dns-Zone.txt

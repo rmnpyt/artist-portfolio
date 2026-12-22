@@ -1,0 +1,79 @@
+# Production CI/CD deployment
+
+Deployments are triggered by **publishing a GitHub Release** or by running
+**Actions → Deploy production → Run workflow** on the `main` branch.
+Ordinary commits do not deploy. GitHub Actions builds the image and publishes
+it to GitHub Container Registry (GHCR). The VPS only pulls the image.
+
+## Before the first deployment
+
+1. **Back up production off-server.** Take a verified PostgreSQL dump and
+   preserve the existing VPS `.env`, `nginx.conf`, media volume, and Docker
+   Compose project information. Verify that the database is compatible with
+   the migrations in this repository, especially `content.0002`–`0005`.
+2. Find the *existing* Compose project name with:
+   `docker inspect <existing-db-container> --format '{{ index .Config.Labels "com.docker.compose.project" }}'`.
+   The `VPS_COMPOSE_PROJECT` secret MUST be this exact project name.
+   Check that the current volumes are named
+   `<project>_postgres_data`, `<project>_static_volume`, and
+   `<project>_media_volume`. If they are not, adjust the production Compose
+   file first and do not run the deployment.
+3. Set `VPS_APP_DIR` to the **existing project directory** containing the
+   production `.env` and `nginx.conf`. Do not create a new directory
+   with a new Compose project/volumes. The pipeline uploads two deployment
+   files there; it does not replace production `.env`.
+4. Configure the VPS's Docker client to pull from GHCR. For a private package,
+   create a read-only GitHub package token and run this once on the VPS as
+   the **same Linux account used by the workflow**:
+   `echo "$GHCR_READ_TOKEN" | docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin`.
+   Never store the token in the repository or Actions logs.
+5. Create a dedicated SSH deploy user with access to Docker and the existing
+   deployment directory. Treat Docker access as root-equivalent. Install its
+   SSH public key under `~/.ssh/authorized_keys`. Verify the server SSH host
+   key through a trusted channel before saving it in a GitHub secret.
+6. In GitHub repository **Settings → Environments**, create the `production`
+   environment. Optionally require reviewer approval for deployments. In
+   **Settings → Secrets and variables → Actions**, set:
+   - `VPS_HOST`: server hostname or IP.
+   - `VPS_USER`: deploy SSH username.
+   - `VPS_SSH_PRIVATE_KEY`: full SSH private key, including delimiters.
+   - `VPS_SSH_KNOWN_HOSTS`: verified known_hosts entry for the VPS.
+   - `VPS_APP_DIR`: absolute path to existing app directory on VPS.
+   - `VPS_COMPOSE_PROJECT`: exact current Compose project name.
+   - optional Actions variable `VPS_SSH_PORT` (default `22`).
+7. Ensure `docker compose`, `gzip`, and `bash` are installed on the VPS,
+   the external Docker network `proxy` exists, and the database container
+   is already running. Confirm the production image can use the running DB.
+8. Make and push a commit containing the workflow and deployment files.
+   The pipeline does **not** start until that commit is on GitHub.
+   Verify the first deployment in a maintenance window; do not publish the
+   first release before migration and backup verification.
+
+## What deploy does
+
+- Build the Docker image on a GitHub-hosted runner, push it to GHCR, and deploy
+  the immutable image **digest** (not a moving `latest` tag).
+- Upload only `docker-compose.deploy.yml` and `scripts/deploy-vps.sh`.
+- Verify the existing database container and named data volumes.
+- Pull the image; run `check` and `makemigrations --check --dry-run`.
+- Create a timestamped compressed PostgreSQL dump in `<appdir>/backups/`.
+  **Also ship and test backups off-server**; local backups alone are not enough.
+- Run Django `migrate`, then `collectstatic`, then
+  `docker compose up -d --no-deps --no-build web`.
+  The Compose operation does not recreate the DB or NGINX containers.
+
+## Important notes
+
+- The deployment Compose file deliberately does **not** mount `.:/app`:
+  that old bind mount would shadow the application inside the image.
+- This is an in-place, brief-restart deployment, not zero downtime.
+- Schema migrations **change the database schema** even though the database
+  container and volume are preserved. A code/image rollback does **not**
+  automatically reverse schema migrations.
+- The deployed release may need extra environment variables such as
+  `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in the production `.env`.
+- The current Django tests are **not** run by this workflow. Add tests later
+  as a separate pre-deploy job. Do not assume a successful build implies
+  application functionality.
+- GitHub Release or manual deployment can affect live users. Protect the
+  `main` branch and production environment, and keep SSH credentials limited.
