@@ -16,7 +16,7 @@
 <section class="gallery-filters">
   <div class="filters-container">
     {% for s in series %}
-      <button class="filter-btn" data-filter="{{ s.slug }}">{{ s.title }}</button>
+      <button class="filter-btn{% if forloop.first %} active{% endif %}" data-filter="{{ s.slug }}">{{ s.title }}</button>
     {% endfor %}
   </div>
 </section>
@@ -53,6 +53,15 @@
 document.addEventListener('DOMContentLoaded', function() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
+
+  // Start with the first displayed series, without a fade from all artworks.
+  if (filterBtns.length) {
+    const firstFilter = filterBtns[0].dataset.filter;
+    galleryItems.forEach(item => {
+      const matches = item.dataset.series.split(' ').includes(firstFilter);
+      item.style.display = matches ? 'block' : 'none';
+    });
+  }
   
   filterBtns.forEach(btn => {
     btn.addEventListener('click', function() {
