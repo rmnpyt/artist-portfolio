@@ -1,7 +1,11 @@
 # Production CI/CD deployment
 
-Deployments are triggered by **publishing a GitHub Release** or by running
-**Actions → Deploy production → Run workflow** on the `main` branch.
+Publishing a GitHub Release automatically builds **and deploys** the image.
+For manual runs, open **Actions → Deploy production → Run workflow** on the
+`main` branch and choose an action:
+- **build-only** (default): build and publish an image to GHCR; never contact the VPS.
+- **build-and-deploy**: build/publish and then deploy to the VPS.
+
 Ordinary commits do not deploy. GitHub Actions builds the image and publishes
 it to GitHub Container Registry (GHCR). The VPS only pulls the image.
 

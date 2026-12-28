@@ -4,6 +4,15 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      action:
+        description: 'Choose whether to only publish the image or also deploy to VPS'
+        type: choice
+        required: true
+        default: build-only
+        options:
+          - build-only
+          - build-and-deploy
 
 # Only one production deployment at a time.
 concurrency:
@@ -52,6 +61,8 @@ jobs:
 
   deploy:
     needs: publish
+    # A published Release deploys automatically; manual runs deploy only if explicitly selected.
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.action == 'build-and-deploy')
     runs-on: ubuntu-latest
     environment: production
     steps:
