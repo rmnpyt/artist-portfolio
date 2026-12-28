@@ -71,6 +71,33 @@ normal `migrate` command still applies all committed migrations across apps.
 - Run Django `migrate`, then `collectstatic`, then
   `docker compose up -d --no-deps --no-build web`.
   The Compose operation does not recreate the DB or NGINX containers.
+- Save the existing running web container's image ID before updating. After
+  replacing web, poll Django's `/healthz/` readiness endpoint (including a
+  `SELECT 1` against PostgreSQL), reload NGINX to refresh its `web` upstream
+  DNS resolution, and check the endpoint through the NGINX reverse proxy.
+- If web replacement or readiness checks fail, automatically attempt to
+  restore the previous web *image*, reload NGINX, and fail the Actions run.
+  Logs clearly report if the rollback attempt itself fails.
+
+## Health checks and limitations
+
+- `GET /healthz/` returns HTTP 200 only when Django can query its primary
+  database; otherwise it returns 503. It is a lightweight readiness probe,
+  not a substitute for testing page rendering, newsletter, media, or TLS.
+- On a failed readiness check the old web image is restored *in place*;
+  PostgreSQL and NGINX containers are not recreated. A short interruption
+  during web replacement or rollback is possible.
+- **Rollback does not reverse schema migrations, database writes, or collected
+  static assets.** A backward-incompatible migration can make the restored
+  code fail. Plan additive/backward-compatible migrations and maintain tested
+  off-server backups for recovery. Failures before web replacement (for
+  example during migrations) abort without attempting an image rollback.
+- Health checks use the project's current production domain
+  `azamkashefikia.com` for the HTTP Host header. Update the probe in
+  `scripts/deploy-vps.sh` if the domain changes.
+- The reverse-proxy probe checks NGINX locally, not public TLS or external
+  DNS. Verify the public HTTPS site after deployment; a future independent
+  external smoke test would cover that additional path.
 
 ## Important notes
 
