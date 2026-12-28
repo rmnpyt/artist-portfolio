@@ -41,7 +41,10 @@ compose pull web
 
 echo "Checking Django application and migration graph..."
 compose run --rm --no-deps web python manage.py check
-compose run --rm --no-deps web python manage.py makemigrations --check --dry-run
+# Check project-owned apps only: django-summernote 0.8.20.0 proposes an upstream
+# Attachment.id migration under our BigAutoField setting; it is not ours to write.
+# The following `migrate` step still applies all existing migration files.
+compose run --rm --no-deps web python manage.py makemigrations --check --dry-run content portfolio marketing
 
 echo "Backing up existing PostgreSQL data before migrations..."
 umask 077

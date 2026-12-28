@@ -9,6 +9,12 @@ For manual runs, open **Actions → Deploy production → Run workflow** on the
 Ordinary commits do not deploy. GitHub Actions builds the image and publishes
 it to GitHub Container Registry (GHCR). The VPS only pulls the image.
 
+The deployment preflight checks migrations for project-owned apps (`content`,
+`portfolio`, `marketing`). The pinned `django-summernote==0.8.20.0` currently
+proposes an `Attachment.id` migration when `makemigrations` is run globally;
+that third-party migration is not generated or applied automatically. The
+normal `migrate` command still applies all committed migrations across apps.
+
 ## Before the first deployment
 
 1. **Back up production off-server.** Take a verified PostgreSQL dump and
