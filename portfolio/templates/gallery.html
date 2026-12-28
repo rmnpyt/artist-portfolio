@@ -15,7 +15,6 @@
 <!-- Filter Section -->
 <section class="gallery-filters">
   <div class="filters-container">
-    <button class="filter-btn active" data-filter="all">All</button>
     {% for s in series %}
       <button class="filter-btn" data-filter="{{ s.slug }}">{{ s.title }}</button>
     {% endfor %}
@@ -68,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const itemSeries = item.getAttribute('data-series');
         const seriesList = itemSeries ? itemSeries.split(' ') : [];
         
-        if (filter === 'all' || seriesList.includes(filter)) {
+        if (seriesList.includes(filter)) {
           item.style.display = 'block';
           setTimeout(() => {
             item.style.opacity = '1';
