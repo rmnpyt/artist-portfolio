@@ -18,6 +18,8 @@ def subscribe_email_to_mailchimp(email: str, double_opt_in:bool = False):
     Subscribe or update a contact in a Mailchimp audience.
     Returns (success: bool, error_message: str | None)
     """
+    if not getattr(settings, 'MAILCHIMP_ENABLED', True):
+        return False, 'Mailchimp disabled for local development'
     client = get_mailchimp_client()
     list_id = settings.MAILCHIMP_AUDIENCE_ID
 

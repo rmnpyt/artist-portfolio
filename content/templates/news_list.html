@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}News - Azam Kashefikia{% endblock %}
+{% block title %}{% translate "News" %} - Azam Kashefikia{% endblock %}
 
 {% block content %}
 <!-- News Header -->
 <section class="gallery-header">
   <div class="gallery-header-content">
-    <h1 class="gallery-main-title">News</h1>
-    <p class="gallery-subtitle">Latest updates and stories</p>
+    <h1 class="gallery-main-title">{% translate "News" %}</h1>
+    <p class="gallery-subtitle">{% translate "Latest updates and stories" %}</p>
   </div>
 </section>
 
@@ -33,9 +33,9 @@
                     <polyline points="12 6 12 12 16 14"></polyline>
                   </svg>
                   {% if news.published_at %}
-                    {{ news.published_at|date:"F d, Y" }}
+                    {{ news.published_at|date:"DATE_FORMAT" }}
                   {% else %}
-                    {{ news.created_at|date:"F d, Y" }}
+                    {{ news.created_at|date:"DATE_FORMAT" }}
                   {% endif %}
                 </span>
               </div>
@@ -51,7 +51,7 @@
               {% endif %}
               
               <a href="{% url 'news_detail' news.slug %}" class="news-read-more">
-                Continue Reading
+                {% translate "Continue Reading" %}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
@@ -66,8 +66,8 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 3h18v18H3zM3 9h18M9 21V9"></path>
         </svg>
-        <h3>No News Available</h3>
-        <p>Check back soon for the latest updates and stories.</p>
+        <h3>{% translate "No News Available" %}</h3>
+        <p>{% translate "Check back soon for the latest updates and stories." %}</p>
       </div>
     {% endif %}
   </div>

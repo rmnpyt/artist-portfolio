@@ -1,0 +1,35 @@
+# Standalone local PostgreSQL development stack. Do NOT combine with production compose.
+name: azam-i18n-local
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: azam_i18n_local
+      POSTGRES_USER: azam_i18n_local
+      POSTGRES_PASSWORD: local-only-password
+    volumes:
+      - local_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azam_i18n_local -d azam_i18n_local"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    image: azam-i18n-local-web:dev
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings_docker_dev
+    env_file:
+      - path: .env.translation-local
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    command: python manage.py runserver 0.0.0.0:8000 --noreload
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - local_media:/app/media
+volumes:
+  local_postgres:
+  local_media:

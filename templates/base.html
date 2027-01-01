@@ -1,13 +1,51 @@
-{% load static %}
+{% load static i18n %}
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Azam Kashefikia{% endblock %}</title>
+    <title>{% if seo %}{{ seo.title }}{% else %}{% block title %}Azam Kashefikia{% endblock %}{% endif %}</title>
+    {% if seo %}
+    <meta name="description" content="{{ seo.description }}">
+    <link rel="canonical" href="{{ seo.canonical }}">
+    {% for alternate in seo.alternates %}
+    <link rel="alternate" hreflang="{{ alternate.code }}" href="{{ alternate.url }}">
+    {% endfor %}
+    <meta property="og:type" content="{{ seo.kind }}">
+    <meta property="og:title" content="{{ seo.title }}">
+    <meta property="og:description" content="{{ seo.description }}">
+    <meta property="og:url" content="{{ seo.canonical }}">
+    <meta property="og:image" content="{{ seo.image }}">
+    <meta property="og:site_name" content="{{ seo.site_name }}">
+    <meta property="og:locale" content="{{ seo.locale }}">
+    {% for locale in seo.alternate_locales %}<meta property="og:locale:alternate" content="{{ locale }}">{% endfor %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo.title }}">
+    <meta name="twitter:description" content="{{ seo.description }}">
+    <meta name="twitter:image" content="{{ seo.image }}">
+    <script type="application/ld+json">{{ seo.json_ld }}</script>
+    {% endif %}
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}" sizes="any">
+    {% if LANGUAGE_CODE != 'fa' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% elif persian_font_faces %}
+    <style>
+        {% for face in persian_font_faces %}
+        @font-face {
+            font-family: 'IRANSans';
+            src: url('{{ face.url }}') format('{{ face.format }}');
+            font-style: normal;
+            font-weight: {{ face.weight }};
+            font-display: swap;
+        }
+        {% endfor %}
+    </style>
+    {% endif %}
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     {% block extra_css %}{% endblock %}
@@ -18,7 +56,7 @@
     <header class="main-header">
     <nav class="navbar">
         <!-- Hamburger (visible on small screens) -->
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <button class="nav-toggle" id="nav-toggle" aria-label="{% translate 'Toggle menu' %}" aria-controls="nav-menu" aria-expanded="false">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -26,15 +64,15 @@
 
         <!-- Left side: main menu -->
         <ul class="nav-menu" id="nav-menu">
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li><a href="{% url 'gallery' %}">Gallery</a></li>
-        <li><a href="{% url 'events_list' %}">Events</a></li>
-        <li><a href="{% url 'news_list' %}">Blog</a></li>
-        <li><a href="{% url 'about' %}">About</a></li>
-        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+        <li><a href="{% url 'gallery' %}">{% translate "Gallery" %}</a></li>
+        <li><a href="{% url 'events_list' %}">{% translate "Events" %}</a></li>
+        <li><a href="{% url 'news_list' %}">{% translate "Blog" %}</a></li>
+        <li><a href="{% url 'about' %}">{% translate "About" %}</a></li>
+        <li><a href="{% url 'contact' %}">{% translate "Contact" %}</a></li>
         <!-- Example with submenu -->
         <!-- <li class="has-submenu">
-            <a href="#">Art Works</a>
+            <a href="#">{% translate "Art Works" %}</a>
             <ul class="submenu">
             <li><a href="#">Service 1</a></li>
             <li><a href="#">Service 2</a></li>
@@ -45,9 +83,26 @@
         
         </ul>
 
+        <div class="language-switcher" role="group" aria-label="{% translate 'Language' %}" dir="ltr">
+            <span class="language-emblem" aria-hidden="true">
+                {% if LANGUAGE_CODE == 'en' %}
+                    <img src="{% static 'img/language-en.svg' %}" alt="" width="22" height="22">
+                {% elif LANGUAGE_CODE == 'fr' %}
+                    <img src="{% static 'img/language-fr.svg' %}" alt="" width="22" height="22">
+                {% else %}
+                    <img src="{% static 'img/language-fa.webp' %}" alt="" width="22" height="22">
+                {% endif %}
+            </span>
+            <div class="language-segments">
+                {% for link in language_links %}
+                <a href="{{ link.url }}" lang="{{ link.code }}" hreflang="{{ link.code }}" aria-label="{{ link.name }}" title="{{ link.name }}"{% if link.code == LANGUAGE_CODE %} class="active" aria-current="page"{% endif %}>{{ link.code|upper }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
         <!-- Right side: logo -->
         <a href="{% url 'home' %}" class="logo">
-        <img src="{% static 'img/logo-150x100.png' %}" alt="Logo">
+        <img src="{% static 'img/logo-150x100.png' %}" alt="{% translate 'Logo' %}">
         </a>
     </nav>
     </header>
@@ -93,46 +148,45 @@
         });
     </script>
     {% block extra_js %}{% endblock %}
-</body>
 <footer class="site-footer">
     <div class="footer-container">
         <!-- Bio Section -->
         <div class="footer-section footer-bio">
             <h3>Azam Kashefikia</h3>
-            <p>Painter & Concept Artist based in Québec.</p>
+            <p>{% translate "Painter & Concept Artist based in Québec." %}</p>
         </div>
 
         <!-- Quick Navigation -->
         <div class="footer-section footer-nav">
-            <h4>Quick Links</h4>
+            <h4>{% translate "Quick Links" %}</h4>
             <ul>
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'gallery' %}">Gallery</a></li>
-                <li><a href="{% url 'events_list' %}">Events</a></li>
-                <li><a href="{% url 'news_list' %}">Blog</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+                <li><a href="{% url 'gallery' %}">{% translate "Gallery" %}</a></li>
+                <li><a href="{% url 'events_list' %}">{% translate "Events" %}</a></li>
+                <li><a href="{% url 'news_list' %}">{% translate "Blog" %}</a></li>
+                <li><a href="{% url 'about' %}">{% translate "About" %}</a></li>
+                <li><a href="{% url 'contact' %}">{% translate "Contact" %}</a></li>
             </ul>
         </div>
 
         <!-- Contact Information -->
         <div class="footer-section footer-contact">
-            <h4>Contact</h4>
+            <h4>{% translate "Contact" %}</h4>
             <p>Québec, QC</p>
             <p><a href="mailto:art@azamkashefikia.com">art@azamkashefikia.com</a></p>
         </div>
 
         <!-- Newsletter Section -->
         <div class="footer-section footer-newsletter">
-            <h4>Newsletter</h4>
-            <p>Join my mailing list for new artwork & exhibition updates.</p>
+            <h4>{% translate "Newsletter" %}</h4>
+            <p>{% translate "Join my mailing list for new artwork & exhibition updates." %}</p>
             <form class="newsletter-form" method="post" action="{% url 'newsletter_subscribe' %}">
                 {% csrf_token %}
-                <input type="email" name="email" placeholder="Your email" required>
+                <input type="email" name="email" placeholder="{% translate 'Your email' %}" required>
                 {% if TURNSTILE_SITE_KEY %}
                 <div class="cf-turnstile" data-sitekey="{{ TURNSTILE_SITE_KEY }}"></div>
                 {% endif %}
-                <button type="submit">Subscribe</button>
+                <button type="submit">{% translate "Subscribe" %}</button>
             </form>
         </div>
     </div>
@@ -164,16 +218,11 @@
 
             <!-- Copyright -->
             <div class="footer-copyright">
-                <p>© 2025 Azam Kashefikia. All artworks and images © their respective owner.</p>
+                <p>{% translate "© 2025 Azam Kashefikia. All artworks and images © their respective owner." %}</p>
             </div>
 
-            <!-- Language Switcher -->
-            <div class="footer-language">
-                <span class="active">English</span>
-                <span class="separator">|</span>
-                <span class="coming-soon">Français <small>(Coming soon)</small></span>
-            </div>
         </div>
     </div>
 </footer>
+</body>
 </html>

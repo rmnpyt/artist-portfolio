@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{{ changelist_url }}">{{ opts.verbose_name_plural|capfirst }}</a> &rsaquo; Review translations</div>
+{% endblock %}
+{% block extrahead %}{{ block.super }}
+<style>
+.review-group {border:1px solid var(--hairline-color);border-radius:6px;padding:14px;margin:14px 0;}
+.review-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:8px 0 20px;}
+.review-pane {min-width:0;overflow-wrap:anywhere;border:1px solid var(--hairline-color);padding:12px;border-radius:4px;}
+.review-rich {background:#fff;color:#222;max-height:24rem;overflow:auto;padding:12px;line-height:1.6;}
+.review-rich * {color:#222 !important;background-color:transparent !important;}
+.review-rich img {max-width:100%;height:auto;}
+.review-plain {white-space:pre-wrap;overflow-wrap:anywhere;}
+.review-footer {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0;}
+</style>
+{% endblock %}
+{% block content %}
+<p><strong>{{ draft_count }} saved drafts across {{ record_count }} records</strong> are ready for review. Only the exact versions shown here will be approved. Existing publication flags are unchanged. Missing, outdated and already approved identical drafts are skipped.</p>
+<p>Open each record to review its original and saved translations. Changed or expired batches must be reviewed again.</p>
+{% for group in groups %}
+<details class="review-group"{% if forloop.first %} open{% endif %}>
+  <summary><strong>{{ group.object }}</strong> — {{ group.count }} draft{{ group.count|pluralize }}</summary>
+  {% for item in group.previews %}
+  <h3>{{ item.field|capfirst }} — {{ item.label }}{% if item.replaces_approved %} (replaces last approval){% endif %}</h3>
+  <div class="review-pair">
+    <section class="review-pane">
+      <h4>Original ({{ item.source_language }})</h4>
+      {% if item.rich %}<div dir="auto" class="review-rich">{{ item.original|safe }}</div>{% else %}<div dir="auto" class="review-plain">{{ item.original }}</div>{% endif %}
+    </section>
+    <section class="review-pane">
+      <h4>Saved draft</h4>
+      {% if item.rich %}<div lang="{{ item.language }}" dir="{% if item.language == 'fa' %}rtl{% else %}ltr{% endif %}" class="review-rich">{{ item.draft|safe }}</div>{% else %}<div lang="{{ item.language }}" dir="{% if item.language == 'fa' %}rtl{% else %}ltr{% endif %}" class="review-plain">{{ item.draft }}</div>{% endif %}
+    </section>
+  </div>
+  {% endfor %}
+</details>
+{% endfor %}
+<form method="post">
+  {% csrf_token %}
+  {% for pk in selected %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ pk }}">{% endfor %}
+  <input type="hidden" name="action" value="review_translation_drafts">
+  <input type="hidden" name="select_across" value="0">
+  <input type="hidden" name="translation_batch_token" value="{{ token }}">
+  <div class="review-footer">
+    <label><input type="checkbox" name="confirm_translation_batch" value="yes" required> I reviewed these saved drafts and want to approve them.</label>
+    <input type="submit" value="Approve {{ draft_count }} saved drafts">
+    <a href="{{ changelist_url }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

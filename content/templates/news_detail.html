@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ news.title }} - Azam Kashefikia{% endblock %}
 
@@ -8,7 +8,7 @@
 <section class="post-detail-header">
   <div class="post-detail-header-content">
     <div class="post-type-badge news-badge">
-      News
+      {% translate "News" %}
     </div>
     <h1 class="post-detail-title">{{ news.title }}</h1>
     
@@ -19,9 +19,9 @@
           <polyline points="12 6 12 12 16 14"></polyline>
         </svg>
         {% if news.published_at %}
-          {{ news.published_at|date:"F d, Y" }}
+          {{ news.published_at|date:"DATE_FORMAT" }}
         {% else %}
-          {{ news.created_at|date:"F d, Y" }}
+          {{ news.created_at|date:"DATE_FORMAT" }}
         {% endif %}
       </span>
     </div>
@@ -53,7 +53,7 @@
               <polyline points="15 3 21 3 21 9"></polyline>
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
-            Read More at Source
+            {% translate "Read More at Source" %}
           </a>
         </div>
       {% endif %}
@@ -62,7 +62,7 @@
       <!-- Related News Sidebar -->
       {% if related_news %}
       <aside class="news-detail-sidebar">
-      <h3 class="sidebar-title">Related News</h3>
+      <h3 class="sidebar-title">{% translate "Related News" %}</h3>
       <div class="related-posts-list">
         {% for related in related_news %}
           <article class="related-post-item">
@@ -72,22 +72,22 @@
               </a>
             {% endif %}
             <div class="related-post-content">
-              <span class="related-post-type">News</span>
+              <span class="related-post-type">{% translate "News" %}</span>
               <h4 class="related-post-title">
                 <a href="{% url 'news_detail' related.slug %}">{{ related.title }}</a>
               </h4>
               <span class="related-post-date">
                 {% if related.published_at %}
-                  {{ related.published_at|date:"M d, Y" }}
+                  {{ related.published_at|date:"DATE_FORMAT" }}
                 {% else %}
-                  {{ related.created_at|date:"M d, Y" }}
+                  {{ related.created_at|date:"DATE_FORMAT" }}
                 {% endif %}
               </span>
             </div>
           </article>
         {% endfor %}
       </div>
-      <a href="{% url 'news_list' %}" class="sidebar-view-all">View All News →</a>
+      <a href="{% url 'news_list' %}" class="sidebar-view-all">{% translate "View All News" %} →</a>
       </aside>
       {% endif %}
     </div>
@@ -102,7 +102,7 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Back to News
+      {% translate "Back to News" %}
     </a>
   </div>
 </section>

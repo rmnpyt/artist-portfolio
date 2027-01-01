@@ -1,4 +1,4 @@
-﻿.git/
+.git/
 .gitignore
 .env
 .env.*
@@ -20,3 +20,10 @@ deploy_chat.json
 deploy_chat.txt
 Pipfile.lock
 *.md
+
+.codegraph/
+
+*.mo
+
+# Private approved translation bundles (never commit or build into images)
+*translations-export*.json

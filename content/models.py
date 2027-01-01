@@ -1,5 +1,6 @@
 from django.db import models
-from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
+from config.slugs import editorial_slug
 
 
 class ArtistProfile(models.Model):
@@ -74,13 +75,13 @@ class ProfileSection(models.Model):
 
 class Post(models.Model):
     class PostType(models.TextChoices):
-        NEWS = "news", "News"
-        EXHIBITION = "exhibition", "Exhibition"
-        WORKSHOP = "workshop", "Workshop"
-        GROUP_CLASS= "group_class", "Group Class"
-        FESTIVAL = "festival", "Festival"
-        PRIVATE_CLASS = "private_class", "Private Class"
-        OTHER_EVENT = "other_event", "Other Event"
+        NEWS = "news", _("News")
+        EXHIBITION = "exhibition", _("Exhibition")
+        WORKSHOP = "workshop", _("Workshop")
+        GROUP_CLASS= "group_class", _("Group Class")
+        FESTIVAL = "festival", _("Festival")
+        PRIVATE_CLASS = "private_class", _("Private Class")
+        OTHER_EVENT = "other_event", _("Other Event")
 
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True)
@@ -110,5 +111,5 @@ class Post(models.Model):
     
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            self.slug = editorial_slug(self, self.title)
         super().save(*args, **kwargs)

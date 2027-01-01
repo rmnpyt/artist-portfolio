@@ -1,6 +1,8 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404
+from config.seo import render_public as render
 from django.db.models import Q
 from .models import ArtistProfile, Post, Award
+from translations.public import localize, localized
 
 
 def about(request):
@@ -10,10 +12,10 @@ def about(request):
     sections = profile.sections.filter(is_published=True)
     
     context = {
-        'profile': profile,
-        'awards': awards,
-        'teaching_places': teaching_places,
-        'sections': sections,
+        'profile': localized(profile),
+        'awards': localize(awards),
+        'teaching_places': localize(teaching_places),
+        'sections': localize(sections),
     }
     return render(request, 'about.html', context=context)
 
@@ -27,7 +29,7 @@ def events_list(request):
     ).order_by('-start_date', '-published_at')
     
     context = {
-        'events': events,
+        'events': localize(events),
     }
     return render(request, 'events_list.html', context=context)
 
@@ -48,8 +50,8 @@ def event_detail(request, slug):
     ).order_by('-start_date', '-published_at')[:3]
     
     context = {
-        'event': event,
-        'related_events': related_events,
+        'event': localized(event),
+        'related_events': localize(related_events),
     }
     return render(request, 'event_detail.html', context=context)
 
@@ -62,7 +64,7 @@ def news_list(request):
     ).order_by('-published_at', '-created_at')
     
     context = {
-        'news_posts': news_posts,
+        'news_posts': localize(news_posts),
     }
     return render(request, 'news_list.html', context=context)
 
@@ -84,7 +86,7 @@ def news_detail(request, slug):
     ).order_by('-published_at', '-created_at')[:3]
     
     context = {
-        'news': news,
-        'related_news': related_news,
+        'news': localized(news),
+        'related_news': localize(related_news),
     }
     return render(request, 'news_detail.html', context=context)

@@ -1,0 +1,281 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Azam Artist Portfolio\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "About"
+msgstr "درباره"
+
+msgid "About Azam"
+msgstr "درباره اعظم"
+
+msgid "About Me"
+msgstr "درباره من"
+
+msgid "Art Gallery"
+msgstr "گالری آثار هنری"
+
+msgid "Art Portfolio"
+msgstr "نمونه‌کارهای هنری"
+
+msgid "Art Works"
+msgstr "آثار هنری"
+
+msgid "Artist, Educator, Creator"
+msgstr "هنرمند، مدرس، خالق آثار"
+
+msgid "Availability:"
+msgstr "وضعیت:"
+
+msgid "Available"
+msgstr "موجود"
+
+msgid "Awards & Recognition"
+msgstr "جوایز و افتخارات"
+
+msgid "Back to Events"
+msgstr "بازگشت به رویدادها"
+
+msgid "Back to Gallery"
+msgstr "بازگشت به گالری"
+
+msgid "Back to News"
+msgstr "بازگشت به اخبار"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "Check back soon for the latest updates and stories."
+msgstr "به‌زودی برای دیدن تازه‌ترین مطالب دوباره سر بزنید."
+
+msgid "Check back soon for upcoming exhibitions, workshops, and classes."
+msgstr ""
+"به‌زودی برای اطلاع از نمایشگاه‌ها، کارگاه‌ها و کلاس‌های آینده دوباره سر "
+"بزنید."
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Continue Reading"
+msgstr "ادامه مطلب"
+
+msgid "Dimensions:"
+msgstr "ابعاد:"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Email *"
+msgstr "ایمیل *"
+
+msgid "Events"
+msgstr "رویدادها"
+
+msgid "Exhibition"
+msgstr "نمایشگاه"
+
+msgid "Exhibitions, Workshops & Classes"
+msgstr "نمایشگاه‌ها، کارگاه‌ها و کلاس‌ها"
+
+msgid "Explore my collection of artworks"
+msgstr "مجموعه آثار هنری من را ببینید"
+
+msgid "External Link"
+msgstr "پیوند خارجی"
+
+msgid "Festival"
+msgstr "جشنواره"
+
+msgid "Gallery"
+msgstr "گالری"
+
+msgid "Get In Touch"
+msgstr "تماس با من"
+
+msgid "Get in Touch"
+msgstr "تماس با من"
+
+msgid "Group Class"
+msgstr "کلاس گروهی"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "I'm"
+msgstr "من"
+
+msgid "Join my mailing list for new artwork & exhibition updates."
+msgstr "برای دریافت خبر آثار جدید و نمایشگاه‌ها، در خبرنامه من عضو شوید."
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Latest updates and stories"
+msgstr "تازه‌ترین خبرها و مطالب"
+
+msgid "Let's start a conversation"
+msgstr "بیایید گفت‌وگو کنیم"
+
+msgid "Location"
+msgstr "مکان"
+
+msgid "Logo"
+msgstr "لوگو"
+
+msgid "Medium:"
+msgstr "تکنیک:"
+
+msgid "Message *"
+msgstr "پیام *"
+
+msgid "Name *"
+msgstr "نام *"
+
+msgid "News"
+msgstr "اخبار"
+
+msgid "Newsletter"
+msgstr "خبرنامه"
+
+msgid "No Events Available"
+msgstr "رویدادی موجود نیست"
+
+msgid "No News Available"
+msgstr "خبری موجود نیست"
+
+msgid "No artworks available at the moment."
+msgstr "در حال حاضر اثری موجود نیست."
+
+msgid "No featured artworks available at the moment."
+msgstr "در حال حاضر اثر برگزیده‌ای وجود ندارد."
+
+msgid "No upcoming events at the moment."
+msgstr "در حال حاضر رویداد پیش رویی وجود ندارد."
+
+msgid "Not for Sale"
+msgstr "غیرقابل فروش"
+
+msgid "Other Event"
+msgstr "رویداد دیگر"
+
+msgid "Other Ways to Connect"
+msgstr "راه‌های دیگر ارتباط"
+
+msgid "Painter & Concept Artist based in Québec."
+msgstr "نقاش و هنرمند مفهومی ساکن کبک."
+
+msgid "Please enter a valid email address."
+msgstr "لطفاً یک آدرس ایمیل معتبر وارد کنید."
+
+msgid "Please enter your email address"
+msgstr "لطفاً آدرس ایمیل خود را وارد کنید."
+
+msgid "Price:"
+msgstr "قیمت:"
+
+msgid "Private Class"
+msgstr "کلاس خصوصی"
+
+msgid "Quick Links"
+msgstr "پیوندهای سریع"
+
+msgid "Read More"
+msgstr "بیشتر بخوانید"
+
+msgid "Read More at Source"
+msgstr "ادامه مطلب در منبع اصلی"
+
+msgid "Recent Events"
+msgstr "رویدادهای اخیر"
+
+msgid "Related Events"
+msgstr "رویدادهای مرتبط"
+
+msgid "Related News"
+msgstr "اخبار مرتبط"
+
+msgid "Scroll left"
+msgstr "پیمایش به چپ"
+
+msgid "Scroll right"
+msgstr "پیمایش به راست"
+
+msgid "Send Message"
+msgstr "ارسال پیام"
+
+msgid "Series:"
+msgstr "مجموعه:"
+
+msgid "Sold"
+msgstr "فروخته شده"
+
+msgid "Stolen"
+msgstr "به سرقت رفته"
+
+msgid "Subscribe"
+msgstr "عضویت"
+
+msgid "Teaching Philosophy"
+msgstr "فلسفه آموزش"
+
+msgid "Thank you! Your message has been sent."
+msgstr "سپاسگزاریم! پیام شما ارسال شد."
+
+msgid ""
+"Thanks for subscribing! Please check your email to confirm your "
+"subscription."
+msgstr ""
+"از عضویت شما سپاسگزاریم! لطفاً برای تأیید عضویت، ایمیل خود را بررسی کنید."
+
+msgid "Toggle menu"
+msgstr "باز و بسته کردن منو"
+
+msgid "View All Events"
+msgstr "مشاهده همه رویدادها"
+
+msgid "View All News"
+msgstr "مشاهده همه اخبار"
+
+msgid "View Details"
+msgstr "مشاهده جزئیات"
+
+msgid "Visit Event Page"
+msgstr "مشاهده صفحه رویداد"
+
+msgid "Visit Website"
+msgstr "بازدید از وب‌سایت"
+
+msgid ""
+"Whether you have a question about my work, exhibitions, commissions, or just"
+" want to say hello, I'd love to hear from you. Fill out the form below and "
+"I'll get back to you as soon as possible."
+msgstr ""
+"اگر درباره آثار، نمایشگاه‌ها یا سفارش نقاشی پرسشی دارید، یا فقط می‌خواهید "
+"سلام کنید، خوشحال می‌شوم از شما بشنوم. فرم زیر را پر کنید تا در اولین فرصت "
+"پاسخ دهم."
+
+msgid "Workshop"
+msgstr "کارگاه"
+
+msgid "You are subscribed. Thank you!"
+msgstr "عضویت شما انجام شد. سپاسگزاریم!"
+
+msgid "You can also reach me at"
+msgstr "از این طریق نیز می‌توانید با من تماس بگیرید:"
+
+msgid "Your email"
+msgstr "ایمیل شما"
+
+msgid ""
+"© 2025 Azam Kashefikia. All artworks and images © their respective owner."
+msgstr ""
+"© ۲۰۲۵ اعظم کاشفی‌کیا. تمامی حقوق آثار و تصاویر متعلق به صاحبان آن‌هاست."
+
+msgctxt "homepage introduction"
+msgid "Azam Kashefikia"
+msgstr "اعظم کاشفی کیا هستم"

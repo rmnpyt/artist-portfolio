@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Events - Azam Kashefikia{% endblock %}
+{% block title %}{% translate "Events" %} - Azam Kashefikia{% endblock %}
 
 {% block content %}
 <!-- Events Header -->
 <section class="gallery-header">
   <div class="gallery-header-content">
-    <h1 class="gallery-main-title">Events</h1>
-    <p class="gallery-subtitle">Exhibitions, Workshops & Classes</p>
+    <h1 class="gallery-main-title">{% translate "Events" %}</h1>
+    <p class="gallery-subtitle">{% translate "Exhibitions, Workshops & Classes" %}</p>
   </div>
 </section>
 
@@ -38,9 +38,9 @@
                       <line x1="8" y1="2" x2="8" y2="6"></line>
                       <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    {{ event.start_date|date:"M d, Y" }}
+                    {{ event.start_date|date:"DATE_FORMAT" }}
                     {% if event.end_date and event.end_date != event.start_date %}
-                      - {{ event.end_date|date:"M d, Y" }}
+                      - {{ event.end_date|date:"DATE_FORMAT" }}
                     {% endif %}
                   </span>
                 {% endif %}
@@ -66,7 +66,7 @@
               
               <div class="event-footer">
                 <a href="{% url 'event_detail' event.slug %}" class="event-read-more">
-                  Read More
+                  {% translate "Read More" %}
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
@@ -80,7 +80,7 @@
                       <polyline points="15 3 21 3 21 9"></polyline>
                       <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
-                    External Link
+                    {% translate "External Link" %}
                   </a>
                 {% endif %}
               </div>
@@ -96,8 +96,8 @@
           <line x1="8" y1="2" x2="8" y2="6"></line>
           <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
-        <h3>No Events Available</h3>
-        <p>Check back soon for upcoming exhibitions, workshops, and classes.</p>
+        <h3>{% translate "No Events Available" %}</h3>
+        <p>{% translate "Check back soon for upcoming exhibitions, workshops, and classes." %}</p>
       </div>
     {% endif %}
   </div>

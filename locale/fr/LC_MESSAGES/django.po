@@ -1,0 +1,285 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Azam Artist Portfolio\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "About Azam"
+msgstr "À propos d’Azam"
+
+msgid "About Me"
+msgstr "À propos de moi"
+
+msgid "Art Gallery"
+msgstr "Galerie d’art"
+
+msgid "Art Portfolio"
+msgstr "Portfolio artistique"
+
+msgid "Art Works"
+msgstr "Œuvres"
+
+msgid "Artist, Educator, Creator"
+msgstr "Artiste, enseignante, créatrice"
+
+msgid "Availability:"
+msgstr "Disponibilité :"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Awards & Recognition"
+msgstr "Prix et distinctions"
+
+msgid "Back to Events"
+msgstr "Retour aux événements"
+
+msgid "Back to Gallery"
+msgstr "Retour à la galerie"
+
+msgid "Back to News"
+msgstr "Retour aux actualités"
+
+msgid "Blog"
+msgstr "Blogue"
+
+msgid "Check back soon for the latest updates and stories."
+msgstr "Revenez bientôt pour découvrir les dernières nouvelles."
+
+msgid "Check back soon for upcoming exhibitions, workshops, and classes."
+msgstr ""
+"Revenez bientôt pour découvrir les prochaines expositions, les prochains "
+"ateliers et cours."
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Continue Reading"
+msgstr "Poursuivre la lecture"
+
+msgid "Dimensions:"
+msgstr "Dimensions :"
+
+msgid "Email"
+msgstr "Courriel"
+
+msgid "Email *"
+msgstr "Courriel *"
+
+msgid "Events"
+msgstr "Événements"
+
+msgid "Exhibition"
+msgstr "Exposition"
+
+msgid "Exhibitions, Workshops & Classes"
+msgstr "Expositions, ateliers et cours"
+
+msgid "Explore my collection of artworks"
+msgstr "Découvrez ma collection d’œuvres"
+
+msgid "External Link"
+msgstr "Lien externe"
+
+msgid "Festival"
+msgstr "Festival"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "Get In Touch"
+msgstr "Communiquer avec moi"
+
+msgid "Get in Touch"
+msgstr "Communiquer avec moi"
+
+msgid "Group Class"
+msgstr "Cours de groupe"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "I'm"
+msgstr "Je suis"
+
+msgid "Join my mailing list for new artwork & exhibition updates."
+msgstr ""
+"Abonnez-vous à mon infolettre pour découvrir mes nouvelles œuvres et "
+"expositions."
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Latest updates and stories"
+msgstr "Dernières nouvelles et récits"
+
+msgid "Let's start a conversation"
+msgstr "Échangeons ensemble"
+
+msgid "Location"
+msgstr "Lieu"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Medium:"
+msgstr "Technique :"
+
+msgid "Message *"
+msgstr "Message *"
+
+msgid "Name *"
+msgstr "Nom *"
+
+msgid "News"
+msgstr "Actualités"
+
+msgid "Newsletter"
+msgstr "Infolettre"
+
+msgid "No Events Available"
+msgstr "Aucun événement disponible"
+
+msgid "No News Available"
+msgstr "Aucune actualité disponible"
+
+msgid "No artworks available at the moment."
+msgstr "Aucune œuvre disponible pour le moment."
+
+msgid "No featured artworks available at the moment."
+msgstr "Aucune œuvre en vedette pour le moment."
+
+msgid "No upcoming events at the moment."
+msgstr "Aucun événement à venir pour le moment."
+
+msgid "Not for Sale"
+msgstr "Non disponible à la vente"
+
+msgid "Other Event"
+msgstr "Autre événement"
+
+msgid "Other Ways to Connect"
+msgstr "Autres moyens de me joindre"
+
+msgid "Painter & Concept Artist based in Québec."
+msgstr "Artiste peintre et conceptrice visuelle établie à Québec."
+
+msgid "Please enter a valid email address."
+msgstr "Veuillez saisir une adresse courriel valide."
+
+msgid "Please enter your email address"
+msgstr "Veuillez saisir votre adresse courriel."
+
+msgid "Price:"
+msgstr "Prix :"
+
+msgid "Private Class"
+msgstr "Cours privé"
+
+msgid "Quick Links"
+msgstr "Liens rapides"
+
+msgid "Read More"
+msgstr "En savoir plus"
+
+msgid "Read More at Source"
+msgstr "Lire la suite à la source"
+
+msgid "Recent Events"
+msgstr "Événements récents"
+
+msgid "Related Events"
+msgstr "Événements connexes"
+
+msgid "Related News"
+msgstr "Actualités connexes"
+
+msgid "Scroll left"
+msgstr "Défiler vers la gauche"
+
+msgid "Scroll right"
+msgstr "Défiler vers la droite"
+
+msgid "Send Message"
+msgstr "Envoyer le message"
+
+msgid "Series:"
+msgstr "Série :"
+
+msgid "Sold"
+msgstr "Vendue"
+
+msgid "Stolen"
+msgstr "Volée"
+
+msgid "Subscribe"
+msgstr "S’abonner"
+
+msgid "Teaching Philosophy"
+msgstr "Philosophie de l’enseignement"
+
+msgid "Thank you! Your message has been sent."
+msgstr "Merci! Votre message a été envoyé."
+
+msgid ""
+"Thanks for subscribing! Please check your email to confirm your "
+"subscription."
+msgstr ""
+"Merci de votre inscription! Consultez votre boîte courriel pour confirmer "
+"votre abonnement."
+
+msgid "Toggle menu"
+msgstr "Ouvrir ou fermer le menu"
+
+msgid "View All Events"
+msgstr "Voir tous les événements"
+
+msgid "View All News"
+msgstr "Voir toutes les actualités"
+
+msgid "View Details"
+msgstr "Voir les détails"
+
+msgid "Visit Event Page"
+msgstr "Consulter la page de l’événement"
+
+msgid "Visit Website"
+msgstr "Visiter le site Web"
+
+msgid ""
+"Whether you have a question about my work, exhibitions, commissions, or just"
+" want to say hello, I'd love to hear from you. Fill out the form below and "
+"I'll get back to you as soon as possible."
+msgstr ""
+"Que vous ayez une question sur mes œuvres, mes expositions, une commande ou "
+"que vous souhaitiez simplement me saluer, je serai ravie de vous lire. "
+"Remplissez le formulaire ci-dessous et je vous répondrai dès que possible."
+
+msgid "Workshop"
+msgstr "Atelier"
+
+msgid "You are subscribed. Thank you!"
+msgstr "Vous êtes inscrit(e). Merci!"
+
+msgid "You can also reach me at"
+msgstr "Vous pouvez aussi me joindre à"
+
+msgid "Your email"
+msgstr "Votre courriel"
+
+msgid ""
+"© 2025 Azam Kashefikia. All artworks and images © their respective owner."
+msgstr ""
+"© 2025 Azam Kashefikia. Tous les droits sur les œuvres et les images "
+"appartiennent à leurs propriétaires respectifs."
+
+msgctxt "homepage introduction"
+msgid "Azam Kashefikia"
+msgstr "Azam Kashefikia"

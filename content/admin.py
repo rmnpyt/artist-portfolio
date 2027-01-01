@@ -1,4 +1,5 @@
 from django.contrib import admin
+from translations.admin_workflow import TranslationAdminMixin
 from .models import ArtistProfile, Post, TeachingPlaces, Award, ProfileSection
 from django.utils.html import format_html
 from django_summernote.admin import SummernoteModelAdmin, SummernoteInlineModelAdmin
@@ -11,7 +12,7 @@ class ProfileSectionInline(SummernoteInlineModelAdmin, admin.StackedInline):
 
 
 @admin.register(ArtistProfile)
-class ArtistProfileAdmin(SummernoteModelAdmin):
+class ArtistProfileAdmin(TranslationAdminMixin, SummernoteModelAdmin):
     list_display = ['full_name', 'portrait_tag', 'created_at', 'is_published']
     summernote_fields = ['short_bio', 'long_bio', 'teaching_statement']
     inlines = [ProfileSectionInline]
@@ -27,7 +28,7 @@ class ArtistProfileAdmin(SummernoteModelAdmin):
     
 
 @admin.register(Award)
-class AwardAdmin(SummernoteModelAdmin):
+class AwardAdmin(TranslationAdminMixin, SummernoteModelAdmin):
     list_display = ['title', 'year', 'organization', 'artist_name']
 
     def artist_name(self, Award: Award):
@@ -35,7 +36,7 @@ class AwardAdmin(SummernoteModelAdmin):
     
 
 @admin.register(TeachingPlaces)
-class TeachingPlacesAdmin(SummernoteModelAdmin):
+class TeachingPlacesAdmin(TranslationAdminMixin, SummernoteModelAdmin):
     list_display = ['inst_name', 'website', 'artist_name']
     list_per_page = 10
     def artist_name(self, TeachingPlaces: TeachingPlaces):
@@ -43,7 +44,7 @@ class TeachingPlacesAdmin(SummernoteModelAdmin):
 
 
 @admin.register(ProfileSection)
-class ProfileSectionAdmin(SummernoteModelAdmin):
+class ProfileSectionAdmin(TranslationAdminMixin, SummernoteModelAdmin):
     list_display = ['title', 'artist_name', 'order', 'is_published']
     list_editable = ['order', 'is_published']
     list_per_page = 10
@@ -54,7 +55,7 @@ class ProfileSectionAdmin(SummernoteModelAdmin):
 
 
 @admin.register(Post)
-class PostAdmin(SummernoteModelAdmin):
+class PostAdmin(TranslationAdminMixin, SummernoteModelAdmin):
     list_display = ['title', 'post_type', 'is_published', 'published_at', 'cover_image_tag']
     list_per_page = 10
     prepopulated_fields = {

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Azam Kashefikia - Art Portfolio{% endblock %}
+{% block title %}Azam Kashefikia - {% translate "Art Portfolio" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -13,12 +13,12 @@
            style="background-image: url('{% static "img/azam.kashefi.jpg" %}');">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <p class="hero-kicker">I'm</p>
-          <h1 class="hero-title">Azam Kashefikia</h1>
+          <p class="hero-kicker">{% translate "I'm" %}</p>
+          <h1 class="hero-title">{% translate "Azam Kashefikia" context "homepage introduction" %}</h1>
           <!-- <p class="hero-subtitle">
             Painter & craft artist creating expressive figurative works.
           </p> -->
-          <a href="{% url 'about' %}" class="hero-btn">About Me</a>
+          <a href="{% url 'about' %}" class="hero-btn">{% translate "About Me" %}</a>
         </div>
       </div>
 
@@ -36,10 +36,10 @@
 <!-- Featured Artworks Section -->
 <section class="featured-artworks">
   <div class="featured-container">
-    <h2 class="featured-title">Art Works</h2>
+    <h2 class="featured-title">{% translate "Art Works" %}</h2>
     
     <div class="artworks-scroll-wrapper">
-      <button class="scroll-arrow scroll-arrow-left" id="scrollLeft" aria-label="Scroll left">
+      <button class="scroll-arrow scroll-arrow-left" id="scrollLeft" aria-label="{% translate 'Scroll left' %}">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -52,7 +52,7 @@
             <div class="artwork-image-wrapper">
               <img src="{{ artwork.image.url }}" alt="{{ artwork.title }}" class="artwork-image">
               <div class="artwork-overlay">
-                <span class="view-details">View Details</span>
+                <span class="view-details">{% translate "View Details" %}</span>
               </div>
             </div>
             <div class="artwork-info">
@@ -63,11 +63,11 @@
             </div>
           </a>
         {% empty %}
-          <p class="no-artworks">No featured artworks available at the moment.</p>
+          <p class="no-artworks">{% translate "No featured artworks available at the moment." %}</p>
         {% endfor %}
       </div>
       
-      <button class="scroll-arrow scroll-arrow-right" id="scrollRight" aria-label="Scroll right">
+      <button class="scroll-arrow scroll-arrow-right" id="scrollRight" aria-label="{% translate 'Scroll right' %}">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
@@ -79,10 +79,10 @@
 <!-- Recent Events Section -->
 <section class="featured-artworks">
   <div class="featured-container">
-    <h2 class="featured-title">Recent Events</h2>
+    <h2 class="featured-title">{% translate "Recent Events" %}</h2>
     
     <div class="artworks-scroll-wrapper">
-      <button class="scroll-arrow scroll-arrow-left" id="scrollLeftEvents" aria-label="Scroll left">
+      <button class="scroll-arrow scroll-arrow-left" id="scrollLeftEvents" aria-label="{% translate 'Scroll left' %}">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -91,7 +91,7 @@
       <div class="artworks-scroll-container" id="eventsContainer">
         <div class="artworks-grid">
           {% for event in recent_events %}
-            <a href="{% url 'event_detail' event.slug %}" class="artwork-card">
+            <a href="{% if event.post_type == 'news' %}{% url 'news_detail' event.slug %}{% else %}{% url 'event_detail' event.slug %}{% endif %}" class="artwork-card">
               <div class="artwork-image-wrapper">
                 {% if event.cover_image %}
                   <img src="{{ event.cover_image.url }}" alt="{{ event.title }}" class="artwork-image">
@@ -99,24 +99,24 @@
                   <img src="{% static 'img/default-event.jpg' %}" alt="{{ event.title }}" class="artwork-image">
                 {% endif %}
                 <div class="artwork-overlay">
-                  <span class="view-details">View Details</span>
+                  <span class="view-details">{% translate "View Details" %}</span>
                 </div>
               </div>
               <div class="artwork-info">
                 <h3 class="artwork-title">{{ event.title }}</h3>
                 {% if event.start_date %}
-                  <p class="artwork-year">{{ event.start_date|date:"M d, Y" }}</p>
+                  <p class="artwork-year">{{ event.start_date|date:"DATE_FORMAT" }}</p>
                 {% endif %}
                 <p class="artwork-year" style="text-transform: capitalize;">{{ event.get_post_type_display }}</p>
               </div>
             </a>
           {% empty %}
-            <p class="no-artworks">No upcoming events at the moment.</p>
+            <p class="no-artworks">{% translate "No upcoming events at the moment." %}</p>
           {% endfor %}
         </div>
       </div>
       
-      <button class="scroll-arrow scroll-arrow-right" id="scrollRightEvents" aria-label="Scroll right">
+      <button class="scroll-arrow scroll-arrow-right" id="scrollRightEvents" aria-label="{% translate 'Scroll right' %}">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>

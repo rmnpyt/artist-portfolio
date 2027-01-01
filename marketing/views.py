@@ -1,4 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import redirect
+from config.seo import render_public as render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext_lazy as _
 from .forms import ContactForm
 from django.core.cache import cache
 from django.core.mail import send_mail
@@ -13,7 +17,7 @@ import requests
 
 
 logger = logging.getLogger(__name__)
-GENERIC_SUBSCRIPTION_MESSAGE = "Thanks for subscribing! Please check your email to confirm your subscription."
+GENERIC_SUBSCRIPTION_MESSAGE = _("Thanks for subscribing! Please check your email to confirm your subscription.")
 BLOCKED_EMAIL_DOMAINS = {
     'immenseignite.info',
     'sendproud.com',
@@ -24,7 +28,10 @@ MAILCHIMP_SUSPICIOUS_ERRORS = (
 
 
 def get_redirect_url(request):
-    return request.META.get("HTTP_REFERER", "/")
+    referer = request.META.get("HTTP_REFERER", "")
+    if url_has_allowed_host_and_scheme(referer, {request.get_host()}, require_https=request.is_secure()):
+        return referer
+    return reverse("home")
 
 
 def get_client_ip(request):
@@ -106,7 +113,7 @@ def contact(request):
                 ['azam.kashefi@gmail.com', 'ramin.mc@gmail.com']
             )
 
-            messages.success(request, 'Thank you! Your message has been sent.')
+            messages.success(request, _('Thank you! Your message has been sent.'))
             return redirect("contact")
     else:
         form = ContactForm()
@@ -121,14 +128,14 @@ def newsletter_subscribe_footer(request):
 
         # basic check
         if not email:
-            messages.error(request, "Please enter your email address")
+            messages.error(request, _("Please enter your email address"))
             return redirect(redirect_url)
         
         # validate email
         try:
             validate_email(email)
         except ValidationError:
-            messages.error(request, "Please enter a valid email address.")
+            messages.error(request, _("Please enter a valid email address."))
             return redirect(redirect_url)
 
         if is_blocked_email(email):
@@ -173,10 +180,10 @@ def newsletter_subscribe_footer(request):
             # Optional: log error, or store in subscriber.mailchimp_error
             messages.warning(
                 request,
-                "You are subscribed. Thank you!"
+                _("You are subscribed. Thank you!")
             )
 
         # messages.success(request, "Thanks for subscribing to our newsletter!")
         return redirect(redirect_url)
     
-    return redirect("/")
+    return redirect("home")

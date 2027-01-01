@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ artwork.title }} - Azam Kashefikia{% endblock %}
 
@@ -27,20 +27,20 @@
         <div class="detail-specs">
           {% if artwork.medium %}
             <div class="spec-item">
-              <span class="spec-label">Medium:</span>
+              <span class="spec-label">{% translate "Medium:" %}</span>
               <span class="spec-value">{{ artwork.medium }}</span>
             </div>
           {% endif %}
 
           {% if artwork.dimension %}
             <div class="spec-item">
-              <span class="spec-label">Dimensions:</span>
+              <span class="spec-label">{% translate "Dimensions:" %}</span>
               <span class="spec-value">{{ artwork.dimension }}</span>
             </div>
           {% endif %}
 
           <div class="spec-item">
-            <span class="spec-label">Availability:</span>
+            <span class="spec-label">{% translate "Availability:" %}</span>
             <span class="spec-value spec-availability spec-{{ artwork.availability }}">
               {{ artwork.get_availability_display }}
             </span>
@@ -48,21 +48,21 @@
 
           {% if artwork.price and artwork.availability == 'available' %}
             <div class="spec-item">
-              <span class="spec-label">Price:</span>
+              <span class="spec-label">{% translate "Price:" %}</span>
               <span class="spec-value spec-price">${{ artwork.price }}</span>
             </div>
           {% endif %}
 
-          {% if artwork.series %}
+          {% if artwork_series %}
             <div class="spec-item">
-              <span class="spec-label">Series:</span>
-              <span class="spec-value">{{ artwork.series.title }}</span>
+              <span class="spec-label">{% translate "Series:" %}</span>
+              <span class="spec-value">{% for item in artwork_series %}{{ item.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
             </div>
           {% endif %}
         </div>
 
         <div class="detail-actions">
-          <a href="{% url 'gallery' %}" class="btn btn-secondary">← Back to Gallery</a>
+          <a href="{% url 'gallery' %}" class="btn btn-secondary"><span aria-hidden="true">←</span> {% translate "Back to Gallery" %}</a>
         </div>
       </div>
     </div>

@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}About - {{ profile.full_name }}{% endblock %}
+{% block title %}{% translate "About" %} - {{ profile.full_name }}{% endblock %}
 
 {% block content %}
 <!-- About Header (same style as gallery) -->
 <section class="gallery-header">
   <div class="gallery-header-content">
-    <h1 class="gallery-main-title">About Azam</h1>
-    <p class="gallery-subtitle">Artist, Educator, Creator</p>
+    <h1 class="gallery-main-title">{% translate "About Azam" %}</h1>
+    <p class="gallery-subtitle">{% translate "Artist, Educator, Creator" %}</p>
   </div>
 </section>
 
@@ -44,7 +44,7 @@
         <!-- Awards Section -->
         {% if awards %}
         <div class="about-awards-section">
-          <h3 class="about-section-title">Awards & Recognition</h3>
+          <h3 class="about-section-title">{% translate "Awards & Recognition" %}</h3>
           <div class="awards-list">
             {% for award in awards %}
               <div class="award-item">
@@ -69,7 +69,7 @@
         <!-- Teaching Statement Section -->
         {% if profile.teaching_statement %}
         <div class="about-teaching-section">
-          <h3 class="about-section-title">Teaching Philosophy</h3>
+          <h3 class="about-section-title">{% translate "Teaching Philosophy" %}</h3>
           <div class="teaching-statement">
             {{ profile.teaching_statement|safe }}
           </div>
@@ -87,7 +87,7 @@
                 {% endif %}
                 {% if place.website %}
                   <a href="{{ place.website }}" target="_blank" rel="noopener noreferrer" class="teaching-place-link">
-                    Visit Website →
+                    {% translate "Visit Website" %} →
                   </a>
                 {% endif %}
               </div>
@@ -114,7 +114,7 @@
 <!-- Contact Links Section -->
 <section class="about-contact-section">
   <div class="about-contact-container">
-    <h3 class="about-contact-title">Get In Touch</h3>
+    <h3 class="about-contact-title">{% translate "Get In Touch" %}</h3>
     <div class="about-contact-links">
       {% if profile.email %}
         <a href="mailto:{{ profile.email }}" class="contact-link contact-email">
@@ -122,7 +122,7 @@
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
-          <span>Email</span>
+          <span>{% translate "Email" %}</span>
         </a>
       {% endif %}
       

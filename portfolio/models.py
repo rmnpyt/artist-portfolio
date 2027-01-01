@@ -1,10 +1,11 @@
 from django.db import models
-from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
+from config.slugs import editorial_slug
 
 
 class ArtWorkSeries(models.Model):
     title = models.CharField(max_length=255)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(unique=True, blank=True)
     description = models.TextField(blank=True)
     cover_image = models.ImageField(upload_to='series_cover/', blank=True, null=True)
     is_published = models.BooleanField(default=True)
@@ -18,19 +19,19 @@ class ArtWorkSeries(models.Model):
     
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            self.slug = editorial_slug(self, self.title)
         super().save(*args, **kwargs)
 
 
 class ArtWork(models.Model):
     class Availability(models.TextChoices):
-        AVAILABLE = "available", "Available"
-        SOLD = "sold", "Sold"
-        NOT_FOR_SALE = "not_for_sale", "Not for Sale"
-        STOLEN = "stolen", "Stolen"
+        AVAILABLE = "available", _("Available")
+        SOLD = "sold", _("Sold")
+        NOT_FOR_SALE = "not_for_sale", _("Not for Sale")
+        STOLEN = "stolen", _("Stolen")
 
     title = models.CharField(max_length=255)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(unique=True, blank=True)
     image = models.ImageField(upload_to='artworks/')
     description = models.TextField()
     series = models.ManyToManyField(
@@ -63,6 +64,6 @@ class ArtWork(models.Model):
     
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            self.slug = editorial_slug(self, self.title)
         super().save(*args, **kwargs)
 

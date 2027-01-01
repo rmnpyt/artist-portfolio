@@ -10,7 +10,7 @@ Ordinary commits do not deploy. GitHub Actions builds the image and publishes
 it to GitHub Container Registry (GHCR). The VPS only pulls the image.
 
 The deployment preflight checks migrations for project-owned apps (`content`,
-`portfolio`, `marketing`). The pinned `django-summernote==0.8.20.0` currently
+`portfolio`, `marketing`, `translations`). The pinned `django-summernote==0.8.20.0` currently
 proposes an `Attachment.id` migration when `makemigrations` is run globally;
 that third-party migration is not generated or applied automatically. The
 normal `migrate` command still applies all committed migrations across apps.
@@ -114,3 +114,19 @@ normal `migrate` command still applies all committed migrations across apps.
   application functionality.
 - GitHub Release or manual deployment can affect live users. Protect the
   `main` branch and production environment, and keep SSH credentials limited.
+
+## Multilingual SEO verification (release 1)
+The web app serves `/robots.txt` and `/sitemap.xml` through the existing NGINX catch-all proxy. `SEO_SITE_ORIGIN` is an optional web runtime environment setting (default `https://azamkashefikia.com`); use the actual canonical HTTPS origin without path/query. `SEO_INDEXABLE` defaults to true when DEBUG=false; explicitly verify it for production. Neither value is a secret. Local developer settings always disable search indexing.
+After an authorized deployment, inspect public HTTP responses and confirm the sitemap does not contain localhost, www duplicates, unpublished records, or non-canonical news-via-events aliases:
+
+```bash
+curl -fsS https://azamkashefikia.com/robots.txt
+curl -fsS https://azamkashefikia.com/sitemap.xml
+curl -fsS https://azamkashefikia.com/fa/ | grep -E 'rel="(canonical|alternate)"|name="description"'
+curl -sSI https://azamkashefikia.com/fa/ | grep -iE 'HTTP/|Content-Language|X-Robots-Tag'
+curl -sSI https://azamkashefikia.com/admin/login/ | grep -i 'X-Robots-Tag'
+```
+Confirm public pages are not noindex, operational pages are noindex, the canonical URLs use the intended HTTPS host, and all language variants are accessible; then submit the sitemap in Google Search Console if the property is verified. This does not modify the CI/CD trigger or deployment script. No Search Console action is performed by local testing.
+
+## Approved translations (first multilingual deployment)
+After backing up production, run the existing manual build-and-deploy workflow to replace the web image and apply additive migrations. The image contains import/export code, **not** the private translation bundle. Do not recreate PostgreSQL or restore the local database over production. Verify the new web and media (including licensed Persian font), and follow the reviewed dry-run/apply procedure in [docs/TRANSLATION_WORKFLOW.md](docs/TRANSLATION_WORKFLOW.md). Take a fresh backup before importing if the earlier deployment backup is no longer current. The apply command requires the plan checksum from the live dry run; skip and review conflicts. The image rollback does not reverse imported rows or schema changes. Keep the private export and pre-deploy backup off-server; remove the temporary copy from the web container after verification.

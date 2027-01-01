@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ event.title }} - Azam Kashefikia{% endblock %}
 
@@ -21,9 +21,9 @@
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          {{ event.start_date|date:"F d, Y" }}
+          {{ event.start_date|date:"DATE_FORMAT" }}
           {% if event.end_date and event.end_date != event.start_date %}
-            - {{ event.end_date|date:"F d, Y" }}
+            - {{ event.end_date|date:"DATE_FORMAT" }}
           {% endif %}
         </span>
       {% endif %}
@@ -56,7 +56,7 @@
       <article class="event-detail-content">
       {% if event.location_address %}
         <div class="event-location-details">
-          <h3>Location</h3>
+          <h3>{% translate "Location" %}</h3>
           <p>{{ event.location_address }}</p>
         </div>
       {% endif %}
@@ -73,7 +73,7 @@
               <polyline points="15 3 21 3 21 9"></polyline>
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
-            Visit Event Page
+            {% translate "Visit Event Page" %}
           </a>
         </div>
       {% endif %}
@@ -82,7 +82,7 @@
       <!-- Related Events Sidebar -->
       {% if related_events %}
       <aside class="event-detail-sidebar">
-      <h3 class="sidebar-title">Related Events</h3>
+      <h3 class="sidebar-title">{% translate "Related Events" %}</h3>
       <div class="related-posts-list">
         {% for related in related_events %}
           <article class="related-post-item">
@@ -97,13 +97,13 @@
                 <a href="{% url 'event_detail' related.slug %}">{{ related.title }}</a>
               </h4>
               {% if related.start_date %}
-                <span class="related-post-date">{{ related.start_date|date:"M d, Y" }}</span>
+                <span class="related-post-date">{{ related.start_date|date:"DATE_FORMAT" }}</span>
               {% endif %}
             </div>
           </article>
         {% endfor %}
       </div>
-      <a href="{% url 'events_list' %}" class="sidebar-view-all">View All Events →</a>
+      <a href="{% url 'events_list' %}" class="sidebar-view-all">{% translate "View All Events" %} →</a>
       </aside>
       {% endif %}
     </div>
@@ -118,7 +118,7 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Back to Events
+      {% translate "Back to Events" %}
     </a>
   </div>
 </section>

@@ -42,15 +42,19 @@ h1, h2, h3, h4, h5, h6 {
 .navbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;  /* menu left, logo right */
+  justify-content: space-between;  /* menu left, locale control and logo right */
+  gap: 1.25rem;
   padding: 0.75rem 1.5rem;
   background: #1b1b1b;             /* dark background */
   color: #fff;
 }
 
 /* Logo */
+.logo { flex-shrink: 0; }
 .logo img {
+  display: block;
   height: 60px;
+  width: auto;
 }
 
 /* Menu list */
@@ -58,7 +62,8 @@ h1, h2, h3, h4, h5, h6 {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 1.45vw, 1.5rem);
+  margin-inline-end: auto;
 }
 
 /* Links */
@@ -68,6 +73,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
   padding: 0.25rem 0;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-menu a:hover {
@@ -143,10 +149,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ======= Mobile / small screens ======= */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .navbar {
     padding: 0.5rem 1rem;
+    gap: 0.5rem;
   }
+  .navbar .logo img { height: 52px; }
 
   /* Show hamburger, hide horizontal menu by default */
   .nav-toggle {
@@ -2636,33 +2644,6 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
-/* Language Switcher */
-.footer-language {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.footer-language .active {
-  color: #ffffff;
-  font-weight: 500;
-}
-
-.footer-language .separator {
-  color: #666;
-}
-
-.footer-language .coming-soon {
-  color: #808080;
-}
-
-.footer-language small {
-  font-size: 0.75rem;
-  color: #666;
-  margin-left: 0.25rem;
-}
-
 /* Responsive Design */
 @media (max-width: 968px) {
   .footer-container {
@@ -2682,10 +2663,6 @@ h1, h2, h3, h4, h5, h6 {
 
   .footer-social {
     order: 1;
-  }
-
-  .footer-language {
-    order: 3;
   }
 }
 
@@ -2751,4 +2728,68 @@ h1, h2, h3, h4, h5, h6 {
 .message.info {
   background: #dbeafe;
   color: #1d4ed8;
+}
+/* Compact locale switcher: original site palette, stable EN / FR / FA order. */
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+  direction: ltr;
+}
+.language-emblem {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+}
+.language-emblem img { display: block; width: 22px; height: 22px; object-fit: contain; }
+.language-segments {
+  display: inline-flex;
+  gap: 1px;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: #303030;
+}
+.language-segments a {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: #c9c9c9;
+  text-decoration: none;
+  font: 600 12px/1 'Inter', Arial, sans-serif;
+  letter-spacing: 0.035em;
+  transition: background-color .15s ease, color .15s ease;
+}
+.language-segments a:hover { color: #fff; background: #424242; }
+.language-segments a.active { background: #f97316; color: #1b1b1b; }
+.language-segments a:focus-visible { outline: 2px solid #f5f1e9; outline-offset: 2px; }
+@media (max-width: 360px) {
+  .language-switcher { gap: .3rem; }
+  .language-segments a { min-width: 32px; padding: 0 4px; }
+}
+/* Persian direction and locally hosted font. */
+html[lang="fa"] body, html[lang="fa"] :is(h1, h2, h3, h4, h5, h6, p, a,
+  label, button, input, textarea, select, .site-footer, .award-year) {
+  font-family: 'IRANSans', Tahoma, Arial, sans-serif !important;
+  letter-spacing: normal;
+}
+html[lang="fa"] .language-segments a {
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0.035em;
+}
+html[dir="rtl"] .hero-content { margin-left: 0; margin-right: 5vw; }
+html[dir="rtl"] .hero-overlay { background: linear-gradient(to left, rgba(0,0,0,.6), rgba(0,0,0,.1)); }
+html[dir="rtl"] .artworks-scroll-wrapper { direction: ltr; }
+html[dir="rtl"] .artwork-card { direction: rtl; }
+html[dir="rtl"] .back-link svg, html[dir="rtl"] .news-read-more svg,
+html[dir="rtl"] .event-read-more svg { transform: scaleX(-1); }
+html[dir="rtl"] input[type="email"] { direction: ltr; text-align: left; }
+@media (max-width: 768px) {
+  html[dir="rtl"] .hero-content { margin-right: 0; }
 }

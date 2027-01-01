@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Gallery - Azam Kashefikia{% endblock %}
+{% block title %}{% translate "Gallery" %} - Azam Kashefikia{% endblock %}
 
 {% block content %}
 <!-- Gallery Header -->
 <section class="gallery-header">
   <div class="gallery-header-content">
-    <h1 class="gallery-main-title">Art Gallery</h1>
-    <p class="gallery-subtitle">Explore my collection of artworks</p>
+    <h1 class="gallery-main-title">{% translate "Art Gallery" %}</h1>
+    <p class="gallery-subtitle">{% translate "Explore my collection of artworks" %}</p>
   </div>
 </section>
 
@@ -42,7 +42,7 @@
           </div>
         </a>
       {% empty %}
-        <p class="no-artworks">No artworks available at the moment.</p>
+        <p class="no-artworks">{% translate "No artworks available at the moment." %}</p>
       {% endfor %}
     </div>
   </div>

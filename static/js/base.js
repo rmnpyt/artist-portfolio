@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const navMenu = document.getElementById("nav-menu");
 
     navToggle.addEventListener("click", function () {
-      navMenu.classList.toggle("open");
+      const expanded = navMenu.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(expanded));
     });
 
     // Mobile submenu toggle (click on parent link)
@@ -11,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     submenuParents.forEach(function (link) {
       link.addEventListener("click", function (e) {
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const isMobile = window.matchMedia("(max-width: 960px)").matches;
         if (isMobile) {
           e.preventDefault();
           const parentLi = this.parentElement;

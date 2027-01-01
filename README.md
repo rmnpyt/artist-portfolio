@@ -185,3 +185,6 @@ This is a personal portfolio project, but suggestions and feedback are welcome! 
 
 ---
 **Note**: This project is continuously being improved. Check back for updates and new features!
+
+## Multilingual development
+See [the multilingual proposal, local test commands and phased plan](docs/MULTILINGUAL_PLAN.md), and [the local source graph guide](docs/CODE_GRAPH.md). French uses existing public URLs, English /en/, Persian /fa/; admin remains English. Editorial translation workflow is implemented; see [the workflow and isolated Docker preview guide](docs/TRANSLATION_WORKFLOW.md). Real provider selection and production content backfill are pending. The isolated development settings are `config.settings_dev`; never use them in production.

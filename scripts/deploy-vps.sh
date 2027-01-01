@@ -73,7 +73,7 @@ echo "Checking Django application and migration graph..."
 compose run --rm --no-deps web python manage.py check
 # Third-party django-summernote currently proposes an upstream Attachment.id
 # change when checked globally; only check migrations owned by this project.
-compose run --rm --no-deps web python manage.py makemigrations --check --dry-run content portfolio marketing
+compose run --rm --no-deps web python manage.py makemigrations --check --dry-run content portfolio marketing translations
 
 echo "Backing up existing PostgreSQL data before migrations..."
 umask 077

@@ -1,19 +1,19 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404
+from config.seo import render_public as render
 from .models import ArtWork, ArtWorkSeries
 from content.models import Post
+from translations.public import localize, localized
 
 
 def home(request):
-    queryset_artwork = ArtWork.objects.filter(is_published=True)
     featured_artworks = ArtWork.objects.filter(is_published=True, is_featured=True)
     recent_events = Post.objects.filter(
         is_published=True
     ).order_by('-published_at', '-created_at')
     
     context = {
-        'artworks': queryset_artwork,
-        'featured_artworks': featured_artworks,
-        'recent_events': recent_events
+        'featured_artworks': localize(featured_artworks),
+        'recent_events': localize(recent_events)
     }
     return render(request, 'home.html', context=context)
 
@@ -21,16 +21,17 @@ def home(request):
 def artwork_detail(request, slug):
     artwork = get_object_or_404(ArtWork, slug=slug, is_published=True)
     context = {
-        'artwork': artwork
+        'artwork': localized(artwork),
+        'artwork_series': localize(artwork.series.all())
     }
     return render(request, 'artwork_detail.html', context=context)
 
 
 def gallery(request):
-    artworks = ArtWork.objects.filter(is_published=True).order_by('-year_created')
+    artworks = ArtWork.objects.filter(is_published=True).order_by('-year_created').prefetch_related('series')
     series = ArtWorkSeries.objects.filter(is_published=True)
     context = {
-        'artworks': artworks,
-        'series': series
+        'artworks': localize(artworks),
+        'series': localize(series)
     }
     return render(request, 'gallery.html', context=context)

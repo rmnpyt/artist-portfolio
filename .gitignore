@@ -1,4 +1,4 @@
-﻿# Secrets and machine-local settings
+# Secrets and machine-local settings
 .env
 .env.*
 !.env.example
@@ -34,3 +34,12 @@ azamkashefikia.com-bluehost-dns-Zone.txt
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local source graph (rebuild with scripts/codegraph.py)
+.codegraph/
+
+# Compiled translation catalogs (generated in Docker and locally)
+*.mo
+
+# Private approved translation bundles (never commit or build into images)
+*translations-export*.json

@@ -1,0 +1,188 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{{ change_url }}">{{ original }}</a> &rsaquo; Translations</div>
+{% endblock %}
+{% block extrahead %}{{ block.super }}
+<style>
+.translation-field {margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--hairline-color); border-radius: 6px;}
+.translation-source {white-space: pre-wrap; overflow-wrap: anywhere; max-height: 15rem; overflow: auto; padding: .8rem; background: var(--darkened-bg);}
+.translation-targets {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:1rem;}
+.translation-target {padding:1rem; border:1px solid var(--hairline-color); border-radius:6px;}
+.translation-target textarea:not([hidden]) {box-sizing:border-box;width:100%;min-height:7rem;}
+.translation-target {min-width:0;}
+.translation-target .summernote-div, .translation-target iframe {max-width:100%;}
+.translation-rich-preview {background:#fff;color:#222;white-space:normal;line-height:1.6;}
+.translation-rich-preview * {color:#222 !important; background-color:transparent !important;}
+.translation-rich-preview a {text-decoration:underline;}
+.translation-rich-preview img {max-width:100%;height:auto;}
+.translation-editor-loading {color:var(--body-quiet-color);}
+.translation-actions {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem;}
+.translation-actions button {padding:7px 12px;cursor:pointer;}
+.translation-status {font-weight:600;}
+.translation-field details {margin-top:.6rem;}
+.translation-summary {border:1px solid var(--hairline-color);border-radius:6px;padding:14px;margin:16px 0;}
+.translation-summary p {margin:5px 0;}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Summernote's iframe normally synchronizes on blur. Synchronize explicitly
+  // before Save/Approve, but keep the original serialized HTML if unedited;
+  // browser HTML normalization alone must not cause an unsaved-change error.
+  document.querySelectorAll("textarea[data-translation-editor]").forEach(function (field) {
+    const frame = document.getElementById(field.id + "_iframe");
+    const form = field.form;
+    const controls = Array.from(form.querySelectorAll("[data-editor-action]"));
+    const loading = form.querySelector(".translation-editor-loading");
+    const original = field.defaultValue;
+    let baseline = null;
+    let editor = null;
+    function ready() {
+      try {
+        const doc = frame.contentDocument;
+        const editable = doc && doc.querySelector(".note-editable");
+        if (!editable || !frame.contentWindow.jQuery) return false;
+        editor = frame.contentWindow.jQuery("#summernote");
+        baseline = editor.summernote("code");
+        editable.setAttribute("dir", field.dir);
+        editable.setAttribute("lang", field.lang);
+        editable.style.textAlign = field.dir === "rtl" ? "right" : "left";
+        controls.forEach(control => control.disabled = false);
+        loading.hidden = true;
+        return true;
+      } catch (error) { return false; }
+    }
+    let attempts = 0;
+    const timer = setInterval(function () {
+      if (ready() || ++attempts >= 150) {
+        clearInterval(timer);
+        if (!editor) loading.textContent = "Editor did not load. Reload this page to edit the draft.";
+      }
+    }, 100);
+    form.addEventListener("submit", function (event) {
+      const action = event.submitter && event.submitter.value;
+      if (action !== "save" && action !== "approve") return;
+      if (!editor || baseline === null) {
+        event.preventDefault();
+        return;
+      }
+      const html = editor.summernote("code");
+      field.value = html === baseline ? original : html;
+    });
+  });
+  const button = document.getElementById("generate-missing");
+  const status = document.getElementById("generation-status");
+  const forms = Array.from(document.querySelectorAll("form[data-missing-ai-draft]"));
+  if (!button || !forms.length) return;
+  button.hidden = false;
+  button.addEventListener("click", async function () {
+    button.disabled = true;
+    const controls = Array.from(document.querySelectorAll("button[type=submit]"));
+    controls.forEach(control => control.disabled = true);
+    try {
+      for (let i = 0; i < forms.length; i++) {
+        status.textContent = "Generating draft " + (i + 1) + " of " + forms.length + "…";
+        const body = new FormData(forms[i]);
+        body.set("action", "generate");
+        const response = await fetch(window.location.pathname, {
+          method: "POST", body: body, credentials: "same-origin", redirect: "manual"
+        });
+        if (response.type !== "opaqueredirect" && (response.status < 300 || response.status >= 400)) {
+          throw new Error("Translation request did not return normally.");
+        }
+      }
+      window.location.reload();
+    } catch (error) {
+      status.textContent = "Generation interrupted. Reload to review any drafts that were saved.";
+      controls.forEach(control => control.disabled = false);
+    }
+  });
+});
+</script>
+{% endblock %}
+{% block content %}
+<p><a href="{{ change_url }}">Back to the original content</a></p>
+<p>Save original content in the normal editor. Confirm each field’s source language, generate or write a translation, then save and approve it. Drafts are private. Editing the original makes prior translations stale; visitors see the original or a current French translation until approval.</p>
+<section class="translation-summary">
+<h2>Translation coverage</h2>
+<p><strong>{{ coverage.approved }}/{{ coverage.required }} targets approved</strong> · {{ coverage.review }} to review · {{ coverage.missing }} missing · {{ coverage.stale }} outdated</p>
+<p>{% for code,count in coverage.languages.items %}{{ code|upper }} {{ count }}/{{ coverage.fields }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+{% if original.is_published %}<p>Original content is published. Only current approved translations are visible to visitors.</p>{% else %}<p>Translation approval does not change the original content's publication status.</p>{% endif %}
+{% if coverage.review %}
+<form method="post" action="{{ changelist_url }}" class="translation-actions">
+{% csrf_token %}
+<input type="hidden" name="_selected_action" value="{{ original.pk }}">
+<input type="hidden" name="action" value="review_translation_drafts">
+<input type="hidden" name="select_across" value="0">
+<button type="submit">Review {{ coverage.review }} saved draft{{ coverage.review|pluralize }}</button>
+<span>Unsaved editor changes are not included.</span>
+</form>
+{% endif %}
+</section>
+<button type="button" id="generate-missing" hidden>Generate all missing AI drafts</button>
+<p id="generation-status" role="status" aria-live="polite"></p>
+{% for item in rows %}
+<section class="translation-field">
+<h2>{{ item.label|capfirst }}</h2>
+{% if item.text %}
+<details open><summary>Original content (read only)</summary>{% if item.rich %}<div class="translation-source translation-rich-preview" dir="{% if item.source.language == 'fa' %}rtl{% else %}auto{% endif %}">{{ item.source_preview|safe }}</div>{% else %}<pre class="translation-source" dir="auto">{{ item.text }}</pre>{% endif %}</details>
+<form method="post" class="translation-actions">
+{% csrf_token %}
+<input type="hidden" name="field" value="{{ item.field }}">
+<input type="hidden" name="text_hash" value="{{ item.text_hash }}">
+<label for="source-{{ item.field }}">Source language</label>
+<select id="source-{{ item.field }}" name="language" required>
+<option value="">Select language</option>
+{% for code,label in languages.items %}
+<option value="{{ code }}"{% if item.source.language == code %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+<button type="submit" name="action" value="source">Confirm source language</button>
+</form>
+{% if item.source %}
+<div class="translation-targets">
+{% for target in item.targets %}
+<div class="translation-target">
+<h3>{{ target.label }}</h3>
+<p class="translation-status">
+{% if target.approved_current %}Published — current
+{% elif target.row.approved %}Previously approved — stale
+{% else %}Not approved{% endif %}
+ · {% if target.draft_current %}Draft ready{% elif target.row.draft %}Draft stale{% else %}No draft{% endif %}
+</p>
+{% if target.row.provider %}<p>Draft origin: {{ target.row.provider }} {{ target.row.model_name }}</p>{% endif %}
+<form method="post"{% if not item.manual_only and not target.row.draft %} data-missing-ai-draft{% endif %}>
+{% csrf_token %}
+<input type="hidden" name="field" value="{{ item.field }}">
+<input type="hidden" name="language" value="{{ target.language }}">
+<input type="hidden" name="fingerprint" value="{{ item.fingerprint }}">
+<input type="hidden" name="version" value="{{ target.version }}">
+<label for="draft-{{ item.field }}-{{ target.language }}">Draft</label>
+{% if item.rich %}
+<p class="translation-editor-loading" role="status">Loading rich-text editor…</p>
+{{ target.editor }}
+{% else %}
+<textarea name="draft" id="draft-{{ item.field }}-{{ target.language }}" dir="{% if target.language == 'fa' %}rtl{% else %}ltr{% endif %}" lang="{{ target.language }}" rows="5">{{ target.row.draft|default_if_none:"" }}</textarea>
+{% endif %}
+{% if not item.manual_only %}
+<div class="translation-actions">
+{% if target.row.draft %}<label><input type="checkbox" name="overwrite" value="yes"> Replace existing draft</label>{% endif %}
+<button type="submit" name="action" value="generate">Generate AI draft</button>
+</div>
+{% else %}<p>Enter the name or transliteration manually.</p>{% endif %}
+<div class="translation-actions">
+<button type="submit" name="action" value="save"{% if item.rich %} data-editor-action disabled{% endif %}>Save draft</button>
+{% if target.draft_current %}<button type="submit" name="action" value="approve"{% if item.rich %} data-editor-action disabled{% endif %}>Approve saved draft</button>{% endif %}
+{% if target.row.approved %}<button type="submit" name="action" value="withdraw">Withdraw approval</button>{% endif %}
+</div>
+</form>
+
+{% if target.row.draft %}<details><summary>Preview saved draft{% if not target.draft_current %} (outdated){% endif %}</summary>{% if target.draft_preview %}<div class="translation-source translation-rich-preview" lang="{{ target.language }}" dir="{% if target.language == 'fa' %}rtl{% else %}ltr{% endif %}">{{ target.draft_preview|safe }}</div>{% else %}<pre class="translation-source" lang="{{ target.language }}" dir="{% if target.language == 'fa' %}rtl{% else %}ltr{% endif %}">{{ target.row.draft }}</pre>{% endif %}</details>{% endif %}
+{% if target.row.approved %}<details><summary>Last approved text</summary>{% if target.approved_preview %}<div class="translation-source translation-rich-preview" dir="{% if target.language == 'fa' %}rtl{% else %}ltr{% endif %}">{{ target.approved_preview|safe }}</div>{% else %}<pre class="translation-source" dir="auto">{{ target.row.approved }}</pre>{% endif %}</details>{% endif %}
+</div>
+{% endfor %}
+</div>
+{% endif %}
+{% else %}<p>This field has no original content. Add it in the normal editor first.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}
